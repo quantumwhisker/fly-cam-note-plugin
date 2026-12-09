@@ -25,4 +25,4 @@ Rules:
 
 - Answer every note you act on, in one or two plain sentences: what changed and where (file, commit).
 - A note you can't act on: `reply` with the question, keep it open.
-- Never delete notes; the person deletes them in the game.
+- Never delete notes on your own; the person deletes them in the game, or tells you they're approved: then `python3 addons/fly_notes/notes.py remove --done` (or `remove <id>...`) deletes them and their shots. Keep a copy of the text and replies wherever the project logs its work first.

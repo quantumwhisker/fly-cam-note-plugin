@@ -93,6 +93,9 @@ def main():
         cmd.add_argument("id", type=int)
         if name != "reopen":
             cmd.add_argument("text")
+    gone = sub.add_parser("remove", help="delete notes and their shots once the person has approved them (--done: every answered note)")
+    gone.add_argument("ids", type=int, nargs="*")
+    gone.add_argument("--done", action="store_true")
     sub.add_parser("digest", help="write NOTES.md again from notes.json")
     args = parser.parse_args()
     base = folder(args.project)
@@ -110,6 +113,16 @@ def main():
         return
     if args.command == "digest":
         save(base, data)
+        return
+    if args.command == "remove":
+        doomed = {int(n.get("id", 0)) for n in data["notes"] if int(n.get("id", 0)) in args.ids or (args.done and n.get("status", "open") != "open")}
+        for ident in sorted(doomed):
+            shot = base / "shots" / f"{ident}.jpg"
+            if shot.exists():
+                shot.unlink()
+        data["notes"] = [n for n in data["notes"] if int(n.get("id", 0)) not in doomed]
+        save(base, data)
+        print("removed", ", ".join(f"#{i}" for i in sorted(doomed)) or "nothing")
         return
     note = find(data, args.id)
     if args.command == "reopen":

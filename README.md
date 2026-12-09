@@ -50,7 +50,7 @@ When the game runs from the editor, notes are written to `notes/` in the project
 
 A `.gdignore` in that folder keeps Godot from importing the screenshots. In exported games notes go to `user://fly_notes/` instead.
 
-Agents: read `addons/fly_notes/AGENTS.md`.
+Agents: read `addons/fly_notes/AGENTS.md`. Once you've approved answered notes, `python3 addons/fly_notes/notes.py remove --done` clears them.
 
 ## Settings
 
