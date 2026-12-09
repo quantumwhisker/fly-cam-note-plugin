@@ -27,9 +27,12 @@ Run the game from the editor and press **F10**. The game pauses and a free camer
 | Pin a note | N, Enter or left click | A |
 | List of notes | Tab | Y |
 | Show or hide pins | H | |
+| Show or hide the game's own UI (hidden while flying) | U | |
 | Back to the game | F10 or Esc | B |
 
-Leaving puts back the game's camera, pause state and mouse as they were.
+Leaving puts back the game's camera, pause state, mouse and UI as they were.
+
+If the game opens its own pause menu when the mouse is released, keep it shut while flying: check `FlyNotes.on` there, for example `get_node_or_null(^"/root/FlyNotes") != null and get_node(^"/root/FlyNotes").on`.
 
 ## Pin a note
 

@@ -26,6 +26,8 @@ var pending_shot: Image
 var watch_clock := 0.0
 var last_reach := -1.0
 var busy := false
+var hidden_layers: Array[CanvasLayer] = []
+var game_ui := false
 
 
 func _ready() -> void:
@@ -54,6 +56,9 @@ func enter() -> void:
 	camera.current = true
 	camera.frozen = false
 	layer.visible = true
+	game_ui = false
+	hidden_layers.assign(get_tree().root.find_children("*", "CanvasLayer", true, false).filter(func(c: CanvasLayer) -> bool: return c.visible and c != layer))
+	hidden_layers.map(func(c: CanvasLayer) -> void: c.visible = false)
 	_refresh()
 	_help()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -74,6 +79,8 @@ func leave() -> void:
 	get_tree().paused = was_paused
 	Input.mouse_mode = was_mouse
 	layer.visible = false
+	hidden_layers.filter(func(c: CanvasLayer) -> bool: return is_instance_valid(c)).map(func(c: CanvasLayer) -> void: c.visible = true)
+	hidden_layers.clear()
 	on = false
 	set_process(false)
 	left.emit()
@@ -188,6 +195,10 @@ func _fly_input(event: InputEvent) -> void:
 			KEY_H:
 				overlay.show_pins = not overlay.show_pins
 				overlay.say("Pins shown" if overlay.show_pins else "Pins hidden")
+			KEY_U:
+				game_ui = not game_ui
+				hidden_layers.filter(func(c: CanvasLayer) -> bool: return is_instance_valid(c)).map(func(c: CanvasLayer) -> void: c.visible = game_ui)
+				overlay.say("Game UI shown" if game_ui else "Game UI hidden")
 			KEY_ESCAPE:
 				leave()
 	elif event is InputEventJoypadButton and event.pressed:
@@ -313,7 +324,7 @@ func _here() -> Array[Dictionary]:
 
 
 func _help() -> void:
-	overlay.help = "FLY NOTES   speed %s   WASD + Q/E move   Shift fast   wheel speed   N or click: pin a note   Tab: notes   H: pins   %s or Esc: back to the game" % [String.num(camera.speed, 1), OS.get_keycode_string(toggle_key())]
+	overlay.help = "FLY NOTES   speed %s   WASD + Q/E move   Shift fast   wheel speed   N or click: pin a note   Tab: notes   H: pins   U: game UI   %s or Esc: back to the game" % [String.num(camera.speed, 1), OS.get_keycode_string(toggle_key())]
 
 
 func _middle() -> Vector2:

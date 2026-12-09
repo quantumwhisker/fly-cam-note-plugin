@@ -54,8 +54,11 @@ func open(for_note: Dictionary, fresh: bool) -> void:
 	sure = false
 	delete_button.text = "Delete"
 	var on: Dictionary = note.get("on", {})
-	var place := String(on.get("node", "")).get_file() if not on.is_empty() else "in the air"
-	heading.text = "%s #%d   on %s" % ["New note" if fresh else "Note", int(note.get("id", 0)), place]
+	var place := "on " + String(on.get("node", "")).get_file() if not on.is_empty() else "in the air"
+	var near: Array = note.get("near", [])
+	if not near.is_empty():
+		place += ", near " + String((near[0] as Dictionary).get("node", "")).get_file()
+	heading.text = "%s #%d   %s" % ["New note" if fresh else "Note", int(note.get("id", 0)), place]
 	reply.text = ("Reply: " + String(note.get("reply", ""))) if String(note.get("reply", "")) != "" else ""
 	reply.visible = reply.text != ""
 	field.text = String(note.get("text", ""))
