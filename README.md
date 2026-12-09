@@ -10,7 +10,7 @@ It needs nothing from the game and costs nothing until you press the key.
 ./install.sh /path/to/your/godot/project
 ```
 
-This copies `addons/fly_notes` into the project, registers the `FlyNotes` autoload, enables the plugin and adds `notes/` to the project's `.gitignore`. Restart the Godot editor afterwards if it was open, so it doesn't save its old copy of `project.godot` over the change.
+This copies `addons/fly_notes` into the project, registers the `FlyNotes` autoload, enables the plugin and adds `/notes/` to the project's `.gitignore`. Restart the Godot editor afterwards if it was open, so it doesn't save its old copy of `project.godot` over the change.
 
 To install by hand: copy `addons/fly_notes` into the project's `addons/` folder, then turn on **Fly Notes** in **Project Settings > Plugins**.
 

@@ -43,7 +43,7 @@ elif plugin not in found.group(1):
 path.write_text(text)
 PY
 ignore="$target/.gitignore"
-if ! grep -qx 'notes/' "$ignore" 2>/dev/null; then
-	printf 'notes/\n' >> "$ignore"
+if ! grep -qx '/notes/' "$ignore" 2>/dev/null; then
+	printf '/notes/\n' >> "$ignore"
 fi
 echo "Fly Notes installed in $target. Restart the Godot editor if it is open."
