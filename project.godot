@@ -1,0 +1,27 @@
+; Engine configuration file.
+
+config_version=5
+
+[application]
+
+config/name="Fly Notes"
+run/main_scene="res://demo/demo.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[autoload]
+
+FlyNotes="*res://addons/fly_notes/fly_notes.gd"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/fly_notes/plugin.cfg")
+
+[fly_notes]
+
+toggle_key=4194341
+speed=4.0
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
