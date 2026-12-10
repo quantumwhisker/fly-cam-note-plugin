@@ -78,3 +78,7 @@ godot --path . res://tests/run.tscn
 ```
 
 It flies the demo scene, pins two notes (one on a mesh without collision), checks the files and prints `FLYNOTES PASS`.
+
+## Licence
+
+MIT, see `LICENSE`.
